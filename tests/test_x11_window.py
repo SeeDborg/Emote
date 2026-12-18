@@ -96,7 +96,9 @@ class X11WindowTests(TestCase):
             (780, 400),
         )
 
-    def check_position(self, place, connect, geometries, pointer, size, expected, scale=1):
+    def check_position(
+        self, place, connect, geometries, pointer, size, expected, scale=1
+    ):
         connection = connect.return_value
         connection.screen.return_value.root.query_pointer.return_value = (
             SimpleNamespace(root_x=pointer[0], root_y=pointer[1])

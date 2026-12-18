@@ -98,9 +98,7 @@ class KeyboardShortcutLabelTests(TestCase):
         self.assertEqual(user_data.load_accelerator(), ("", "Unassigned"))
 
     def test_default_shortcut_is_loaded_without_saved_data(self):
-        self.assertEqual(
-            user_data.load_accelerator(), ("<Super>semicolon", "Meta+;")
-        )
+        self.assertEqual(user_data.load_accelerator(), ("<Super>semicolon", "Meta+;"))
 
     def test_escape_restores_legacy_cleared_shortcut(self):
         user_data.update_accelerator(None, None)
