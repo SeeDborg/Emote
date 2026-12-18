@@ -170,7 +170,7 @@ class WaylandShortcutTests(unittest.TestCase):
 
         parameters = shortcut._call_request.call_args.args[1].unpack()
         properties = parameters[1][0][1]
-        self.assertEqual(properties["preferred_trigger"], "CTRL+ALT+e")
+        self.assertEqual(properties["preferred_trigger"], "SUPER+semicolon")
 
     def test_missing_trigger_description_is_unassigned(self):
         shortcut = self.make_shortcut()

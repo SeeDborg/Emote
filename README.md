@@ -37,7 +37,7 @@ The community maintains an unofficial [AUR package](https://aur.archlinux.org/pa
 
 ## Using Emote
 
-Launch Emote from your app menu. The default shortcut to open the picker is `Ctrl+Alt+E`. See [Desktop integration](#desktop-integration) for shortcut setup and login startup.
+Launch Emote from your app menu. The default shortcut to open the picker is `Meta+;`. See [Desktop integration](#desktop-integration) for shortcut setup and login startup.
 
 Start typing to search, or browse the categories. Click an emoji or press `Enter` to copy it and close the picker. If automatic paste is enabled, Emote pastes it into the app you were using. Otherwise, paste it yourself.
 
@@ -49,7 +49,7 @@ Open **Preferences** to change the emoji size, skin tone, or font. Emote include
 
 | Action | Shortcut |
 | --- | --- |
-| Open or close the picker | `Ctrl+Alt+E` (default global shortcut) |
+| Open or close the picker | `Meta+;` (default global shortcut) |
 | Select emoji | `Enter` |
 | Add emoji to selection | `Shift+Enter` |
 | Next category | `Ctrl+Tab` |

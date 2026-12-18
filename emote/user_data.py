@@ -17,10 +17,10 @@ MAX_RECENT_EMOJIS = 60
 EMOJI_USAGE_COUNTS = "emoji_usage_counts"
 
 ACCELERATOR_STRING = "accelerator_string"
-DEFAULT_ACCELERATOR_STRING = "<Primary><Alt>e"
+DEFAULT_ACCELERATOR_STRING = "<Super>semicolon"
 
 ACCELERATOR_LABEL = "accelerator_label"
-DEFAULT_ACCELERATOR_LABEL = "Ctrl+Alt+E"
+DEFAULT_ACCELERATOR_LABEL = "Meta+;"
 
 WAYLAND_AUTO_PASTE = "wayland_auto_paste"
 X11_AUTO_PASTE = "x11_auto_paste"
@@ -36,6 +36,9 @@ SKINTONES = ["✋", "✋🏻", "✋🏼", "✋🏽", "✋🏾", "✋🏿"]
 PICKER_SIZE = "picker_size"
 DEFAULT_PICKER_SIZE = (515, 500)
 MIN_PICKER_SIZE = (356, 300)
+
+POSITION_AT_POINTER = "position_at_pointer"
+DEFAULT_POSITION_AT_POINTER = True
 
 EMOJI_SIZE = "emoji_size"
 DEFAULT_EMOJI_SIZE = 28
@@ -145,7 +148,7 @@ def update_wayland_global_shortcut_choice(enabled):
 
 def load_wayland_global_shortcut_label():
     with shelve.open(SHELVE_PATH) as db:
-        return db.get(WAYLAND_GLOBAL_SHORTCUT_LABEL, "Ctrl+Alt+E")
+        return db.get(WAYLAND_GLOBAL_SHORTCUT_LABEL, "Meta+;")
 
 
 def update_wayland_global_shortcut_label(label):
@@ -174,6 +177,16 @@ def normalize_picker_size(size):
 def load_picker_size():
     with shelve.open(SHELVE_PATH) as db:
         return normalize_picker_size(db.get(PICKER_SIZE, DEFAULT_PICKER_SIZE))
+
+
+def load_position_at_pointer():
+    with shelve.open(SHELVE_PATH) as db:
+        return db.get(POSITION_AT_POINTER, DEFAULT_POSITION_AT_POINTER)
+
+
+def update_position_at_pointer(enabled):
+    with shelve.open(SHELVE_PATH) as db:
+        db[POSITION_AT_POINTER] = bool(enabled)
 
 
 def update_picker_size(width, height):

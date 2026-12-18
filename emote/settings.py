@@ -44,6 +44,19 @@ class Settings(Adw.PreferencesDialog):
         font.connect("notify::selected", self.on_font_changed)
         group.add(font)
 
+        window_group = Adw.PreferencesGroup()
+        page.add(window_group)
+        self.position_at_pointer = Adw.SwitchRow(
+            title="Open at the pointer",
+            subtitle="Open the picker where the mouse is instead of centered. "
+            "X11 sessions only.",
+            active=user_data.load_position_at_pointer(),
+        )
+        self.position_at_pointer.connect(
+            "notify::active", self.on_position_at_pointer_changed
+        )
+        window_group.add(self.position_at_pointer)
+
         paste_group = Adw.PreferencesGroup()
         page.add(paste_group)
         self.auto_paste = Adw.SwitchRow(
@@ -78,6 +91,9 @@ class Settings(Adw.PreferencesDialog):
     def on_font_changed(self, row, _property):
         self.picker.set_emoji_font(user_data.EMOJI_FONTS[row.get_selected()])
         self.set_font_map(self.picker.root.get_font_map())
+
+    def on_position_at_pointer_changed(self, row, _property):
+        user_data.update_position_at_pointer(row.get_active())
 
     def on_auto_paste_changed(self, row, _property):
         if not self._refreshing_auto_paste:

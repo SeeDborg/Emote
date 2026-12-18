@@ -99,7 +99,7 @@ class KeyboardShortcutLabelTests(TestCase):
 
     def test_default_shortcut_is_loaded_without_saved_data(self):
         self.assertEqual(
-            user_data.load_accelerator(), ("<Primary><Alt>e", "Ctrl+Alt+E")
+            user_data.load_accelerator(), ("<Super>semicolon", "Meta+;")
         )
 
     def test_escape_restores_legacy_cleared_shortcut(self):

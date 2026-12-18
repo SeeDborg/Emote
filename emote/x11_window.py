@@ -21,6 +21,30 @@ def configure_picker(surface):
 
 
 def center_picker(surface):
+    _place_picker(surface, _centered_position)
+
+
+def position_picker_at_pointer(surface):
+    _place_picker(surface, _pointer_position)
+
+
+def _centered_position(x, y, width, height, size, _pointer):
+    return (
+        x + max(0, (width - size.width) // 2),
+        y + max(0, (height - size.height) // 2),
+    )
+
+
+def _pointer_position(x, y, width, height, size, pointer):
+    # Anchor the picker's top-left on the pointer, like Windows' emoji panel,
+    # but keep it fully on the monitor that has the pointer.
+    return (
+        min(max(pointer.root_x, x), x + max(0, width - size.width)),
+        min(max(pointer.root_y, y), y + max(0, height - size.height)),
+    )
+
+
+def _place_picker(surface, position_for):
     if not is_x11_surface(surface):
         return
 
@@ -43,10 +67,8 @@ def center_picker(surface):
                     continue
                 window = connection.create_resource_object("window", surface.get_xid())
                 size = window.get_geometry()
-                window.configure(
-                    x=x + max(0, (width - size.width) // 2),
-                    y=y + max(0, (height - size.height) // 2),
-                )
+                target_x, target_y = position_for(x, y, width, height, size, pointer)
+                window.configure(x=target_x, y=target_y)
                 connection.sync()
                 break
     except (error.XError, error.DisplayError, OSError) as exc:

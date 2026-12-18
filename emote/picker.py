@@ -950,7 +950,10 @@ class EmojiPicker(PickerDialogs, Adw.ApplicationWindow):
         x11_window.configure_picker(self.get_surface())
 
     def on_map(self, _window):
-        x11_window.center_picker(self.get_surface())
+        if user_data.load_position_at_pointer():
+            x11_window.position_picker_at_pointer(self.get_surface())
+        else:
+            x11_window.center_picker(self.get_surface())
 
     def on_active_changed(self, _window, _property):
         if self.is_active():
