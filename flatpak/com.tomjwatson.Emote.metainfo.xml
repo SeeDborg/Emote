@@ -43,6 +43,14 @@
   </screenshots>
 
   <releases>
+    <release type="stable" version="5.3.0" date="2026-12-18T00:00:00Z">
+      <description>
+        <ul>
+          <li>Default the global shortcut to Meta+; instead of Ctrl+Alt+E.</li>
+          <li>Open the picker at the pointer on X11, with a new "Open at the pointer" setting in Preferences.</li>
+        </ul>
+      </description>
+    </release>
     <release type="stable" version="5.2.1" date="2026-11-15T00:00:00Z">
       <description>
         <ul>
